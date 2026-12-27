@@ -1,6 +1,6 @@
 # notiva_docs
 
-O Notiva é Docs uma plataforma web que permite a profissionais autônomos e pequenas empresas criarem documentos comerciais personalizados em poucos minutos.
+O Notiva Docs uma plataforma web que permite a profissionais autônomos e pequenas empresas criarem documentos comerciais personalizados em poucos minutos.
 
 O usuário informa os dados, escolhe um modelo, personaliza sua identidade visual e gera um documento profissional em PDF.
 

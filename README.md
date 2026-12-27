@@ -23,7 +23,7 @@ Instale as dependências digitando pip install -r requirements.txt. no terminal 
 Rode a aplicação através do "run.py" e cole o IP: http://127.0.0.1:5000 no seu navegador.
 
 
-ROADMAP DE TESTES! (Marcar os testes válidos com "O" e os inválidos com "X")
+ROADMAP DE TESTES! (Marcar os testes válidos e os inválidos deixar desmarcados)
 
 1. Cadastro e autenticação
 

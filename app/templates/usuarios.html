@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Gerenciamento de usuários</h2>
+
+<a class="botao" href="{{ url_for('cadastros.cadastrar_usuario') }}">
+    Novo usuário
+</a>
+
+{% if usuarios %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Perfil</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for usuario in usuarios %}
+
+        <tr>
+            <td>{{ usuario.nome }}</td>
+            <td>{{ usuario.email }}</td>
+            <td>{{ usuario.papel }}</td>
+            <td>
+                {{ "Ativo" if usuario.ativo else "Inativo" }}
+            </td>
+
+            <td>
+                <a href="{{ url_for('cadastros.editar_usuario', id=usuario.id) }}">
+                    Editar
+                </a>
+
+                {% if usuario.ativo and usuario.id != current_user.id %}
+
+                <form
+                    method="POST"
+                    action="{{ url_for('cadastros.desativar_usuario', id=usuario.id) }}"
+                    style="display:inline;"
+                    onsubmit="return confirm('Deseja desativar este usuário?');"
+                >
+                    <button type="submit">Desativar</button>
+                </form>
+
+                {% endif %}
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<p>Nenhum usuário cadastrado.</p>
+
+{% endif %}
+
+{% endblock %}

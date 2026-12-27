@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Clientes cadastrados</h2>
+
+<a class="botao" href="{{ url_for('cadastros.cadastrar_cliente') }}">
+    Novo cliente
+</a>
+
+{% if clientes %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>CPF/CNPJ</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for cliente in clientes %}
+
+        <tr>
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.documento or "-" }}</td>
+            <td>{{ cliente.email or "-" }}</td>
+            <td>{{ cliente.telefone or "-" }}</td>
+
+            <td>
+
+                <a href="{{ url_for('cadastros.editar_cliente', id=cliente.id) }}">
+                    Editar
+                </a>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('cadastros.excluir_cliente', id=cliente.id) }}"
+                    onsubmit="return confirm('Deseja realmente excluir este cliente?');"
+                    style="display: inline;"
+                >
+                    <button type="submit">Excluir</button>
+                </form>
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<p>Nenhum cliente cadastrado.</p>
+
+{% endif %}
+
+{% endblock %}

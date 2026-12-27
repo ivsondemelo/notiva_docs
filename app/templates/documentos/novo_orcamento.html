@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container">
+
+    <h1>Novo orçamento</h1>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensagem in mensagens %}
+            <p>{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <h3>Informações do orçamento</h3>
+
+        <label>Cliente:</label>
+
+        <select name="cliente_id" required>
+            <option value="">Selecione um cliente</option>
+
+            {% for cliente in clientes %}
+                <option value="{{ cliente.id }}">
+                    {{ cliente.nome }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Título:</label>
+        <input type="text" name="titulo" required>
+
+        <br><br>
+
+        <label>Descrição:</label>
+        <textarea name="descricao"></textarea>
+
+        <br><br>
+
+        <label>Validade:</label>
+        <input type="date" name="validade">
+
+        <h3>Itens do orçamento</h3>
+
+        <div id="itens">
+
+            <div class="item">
+
+                <label>Descrição:</label>
+                <input type="text" name="descricao_item[]" required>
+
+                <label>Quantidade:</label>
+                <input type="number" name="quantidade[]" min="0.01" step="0.01" required>
+
+                <label>Preço unitário:</label>
+                <input type="number" name="preco_unitario[]" min="0" step="0.01" required>
+
+                <label>Desconto do item:</label>
+                <input type="number" name="desconto_item[]" min="0" step="0.01" value="0">
+
+            </div>
+
+        </div>
+
+        <button type="button" onclick="adicionarItem()">
+            Adicionar item
+        </button>
+
+        <br><br>
+
+        <label>Desconto geral:</label>
+        <input type="number" name="desconto" min="0" step="0.01" value="0">
+
+        <br><br>
+
+        <button type="submit">Cadastrar orçamento</button>
+
+    </form>
+
+</div>
+
+<script>
+
+function adicionarItem() {
+
+    const container = document.getElementById("itens");
+
+    const novoItem = document.createElement("div");
+
+    novoItem.className = "item";
+
+    novoItem.innerHTML = `
+        <hr>
+
+        <label>Descrição:</label>
+        <input type="text" name="descricao_item[]" required>
+
+        <label>Quantidade:</label>
+        <input type="number" name="quantidade[]" min="0.01" step="0.01" required>
+
+        <label>Preço unitário:</label>
+        <input type="number" name="preco_unitario[]" min="0" step="0.01" required>
+
+        <label>Desconto do item:</label>
+        <input type="number" name="desconto_item[]" min="0" step="0.01" value="0">
+
+        <button type="button" onclick="this.parentElement.remove()">
+            Remover item
+        </button>
+    `;
+
+    container.appendChild(novoItem);
+}
+
+</script>
+
+{% endblock %}

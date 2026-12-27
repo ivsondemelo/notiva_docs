@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Cadastrar Cliente</h2>
+
+<form method="POST">
+
+    <label>Nome completo</label>
+    <input type="text" name="nome" required>
+
+    <label>CPF ou CNPJ</label>
+    <input type="text" name="documento" required>
+
+    <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        placeholder="exemplo@dominio.com" required>
+
+    <label>Telefone</label>
+    <input type="text" name="telefone" required>
+
+    <label>Endereço</label>
+    <input type="text" name="endereco" required>
+
+    <button type="submit">Salvar cliente</button>
+
+</form>
+
+{% endblock %}

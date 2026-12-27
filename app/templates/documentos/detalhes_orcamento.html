@@ -1,0 +1,291 @@
+{% extends "base.html" %} {% block titulo %}Detalhes do Orçamento | Notiva
+Docs{% endblock %} {% block conteudo %}
+
+<div class="container">
+  <!-- Cabeçalho -->
+  <div class="document-header">
+    <div>
+      <span class="document-label">GESTÃO DE DOCUMENTOS</span>
+      <h1>Detalhes do Orçamento</h1>
+      <p>Consulte todas as informações deste documento.</p>
+    </div>
+
+    <a
+      href="{{ url_for('orcamentos.listar_orcamentos') }}"
+      class="btn btn-secondary"
+    >
+      ← Voltar
+    </a>
+  </div>
+
+  <!-- Identificação do orçamento -->
+  <div class="document-card">
+    <div class="document-title-row">
+      <div>
+        <span class="document-label">ORÇAMENTO</span>
+        <h2>{{ orcamento.titulo }}</h2>
+        <p class="document-number">Nº {{ orcamento.numero }}</p>
+      </div>
+
+      <span class="status-badge status-{{ orcamento.status }}">
+        {{ orcamento.status|capitalize }}
+      </span>
+    </div>
+
+  <!-- Gerenciamento de status -->
+{% if orcamento.status != "cancelado" %}
+
+<div class="document-card status-management">
+  <h3>Gerenciar status</h3>
+
+  <p>Atualize a situação deste orçamento conforme o andamento da negociação.</p>
+
+  <form
+    method="POST"
+    action="{{ url_for('orcamentos.alterar_status_orcamento', orcamento_id=orcamento.id) }}"
+  >
+    <div class="form-group">
+      <label for="status">Novo status</label>
+
+      <select name="status" id="status" required>
+        <option value="">Selecione uma opção</option>
+
+        {% if orcamento.status == "rascunho" %}
+        <option value="enviado">Enviado</option>
+        {% endif %}
+
+        {% if orcamento.status == "enviado" %}
+        <option value="aprovado">Aprovado</option>
+        <option value="recusado">Recusado</option>
+        {% endif %}
+
+        <option value="cancelado">Cancelado</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      Atualizar status
+    </button>
+  </form>
+</div>
+
+{% endif %}
+
+    <!-- Ações -->
+    <div class="document-actions">
+      {% if orcamento.status == "rascunho" %}
+
+      <a
+        href="{{ url_for('orcamentos.editar_orcamento', orcamento_id=orcamento.id) }}"
+        class="btn btn-primary"
+      >
+        ✎ Editar orçamento
+      </a>
+
+      <a
+        href="{{ url_for('orcamentos.gerar_pdf_orcamento', orcamento_id=orcamento.id) }}"
+        class="btn-pdf"
+        target="_blank"
+      >
+        Baixar PDF
+      </a>
+
+      <form
+        method="POST"
+        action="{{ url_for('orcamentos.excluir_orcamento', orcamento_id=orcamento.id) }}"
+        onsubmit="
+          return confirm(
+            'Tem certeza de que deseja excluir este orçamento? Esta ação não poderá ser desfeita.',
+          );
+        "
+      >
+        <button type="submit" class="btn btn-danger">Excluir orçamento</button>
+      </form>
+
+      {% endif %} {% if orcamento.status != "cancelado" %}
+
+      <form
+        method="POST"
+        action="{{ url_for('orcamentos.cancelar_orcamento', orcamento_id=orcamento.id) }}"
+        onsubmit="
+          return confirm(
+            'Tem certeza de que deseja cancelar este orçamento? O documento será preservado no histórico, mas não poderá ser reativado por esta operação.',
+          );
+        "
+      >
+        <button type="submit" class="btn btn-warning">
+          Cancelar orçamento
+        </button>
+      </form>
+
+      {% endif %}
+    </div>
+
+    {% if orcamento.status == "cancelado" %}
+
+    <div class="cancelled-notice">
+      <strong>Orçamento cancelado</strong>
+      <p>
+        Este documento foi cancelado e permanece disponível para consulta. Seus
+        itens e valores foram preservados.
+      </p>
+    </div>
+
+    {% endif %}
+  </div>
+
+  <!-- Dados da empresa e cliente -->
+  <div class="details-grid">
+    <div class="document-card">
+      <h3>Dados da empresa</h3>
+
+      <div class="detail-item">
+        <span>Nome</span>
+        <strong>{{ orcamento.empresa.nome }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Documento</span>
+        <strong>{{ orcamento.empresa.documento or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>E-mail</span>
+        <strong>{{ orcamento.empresa.email or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Telefone</span>
+        <strong>{{ orcamento.empresa.telefone or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Endereço</span>
+        <strong>{{ orcamento.empresa.endereco or "-" }}</strong>
+      </div>
+    </div>
+
+    <div class="document-card">
+      <h3>Dados do cliente</h3>
+
+      <div class="detail-item">
+        <span>Nome</span>
+        <strong>{{ orcamento.cliente.nome }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Documento</span>
+        <strong>{{ orcamento.cliente.documento or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>E-mail</span>
+        <strong>{{ orcamento.cliente.email or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Telefone</span>
+        <strong>{{ orcamento.cliente.telefone or "-" }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Endereço</span>
+        <strong>{{ orcamento.cliente.endereco or "-" }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informações do orçamento -->
+  <div class="document-card">
+    <h3>Informações do orçamento</h3>
+
+    <div class="details-grid">
+      <div class="detail-item">
+        <span>Data de emissão</span>
+        <strong>
+          {{ orcamento.data_emissao.strftime("%d/%m/%Y") if
+          orcamento.data_emissao else "-" }}
+        </strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Validade</span>
+        <strong>
+          {{ orcamento.validade.strftime("%d/%m/%Y") if orcamento.validade else
+          "-" }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="detail-description">
+      <span>Descrição</span>
+      <p>{{ orcamento.descricao or "Nenhuma descrição informada." }}</p>
+    </div>
+  </div>
+
+  <!-- Itens -->
+  <div class="document-card">
+    <h3>Itens do orçamento</h3>
+
+    {% if orcamento.itens %}
+
+    <div class="table-responsive">
+      <table class="details-table">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Quantidade</th>
+            <th>Preço unitário</th>
+            <th>Desconto</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in orcamento.itens %}
+
+          <tr>
+            <td>{{ item.descricao }}</td>
+            <td>{{ item.quantidade }}</td>
+
+            <td>R$ {{ "%.2f"|format(item.preco_unitario|float) }}</td>
+
+            <td>R$ {{ "%.2f"|format(item.desconto|float) }}</td>
+
+            <td>R$ {{ "%.2f"|format(item.subtotal|float) }}</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+
+    <p>Este orçamento não possui itens cadastrados.</p>
+
+    {% endif %}
+  </div>
+
+  <!-- Resumo financeiro -->
+  <div class="document-card financial-card">
+    <h3>Resumo financeiro</h3>
+
+    <div class="financial-row">
+      <span>Subtotal</span>
+      <strong> R$ {{ "%.2f"|format(orcamento.subtotal|float) }} </strong>
+    </div>
+
+    <div class="financial-row">
+      <span>Desconto geral</span>
+      <strong> R$ {{ "%.2f"|format(orcamento.desconto|float) }} </strong>
+    </div>
+
+    <div class="financial-total">
+      <span>Total do orçamento</span>
+      <strong> R$ {{ "%.2f"|format(orcamento.total|float) }} </strong>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

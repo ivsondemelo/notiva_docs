@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Início | Notiva Docs{% endblock %}
+
+{% block conteudo %}
+
+<section class="dashboard">
+
+    <div class="welcome-card">
+
+        <div class="welcome-content">
+            <span class="welcome-label">ESPAÇO DE TRABALHO</span>
+
+            <h1>Bem-vindo, {{ current_user.nome }}! 👋</h1>
+
+            <p>
+                Gerencie sua empresa, acompanhe seus clientes
+                e organize seus documentos comerciais.
+            </p>
+
+            <div class="welcome-actions">
+
+                <a href="{{ url_for('orcamentos.novo_orcamento') }}"
+                   class="btn btn-primary">
+                    + Novo orçamento
+                </a>
+
+                <a href="{{ url_for('cadastros.listar_clientes') }}"
+                   class="btn btn-secondary">
+                    Gerenciar clientes
+                </a>
+
+            </div>
+        </div>
+
+        <div class="welcome-decoration">
+            <span></span>
+        </div>
+
+    </div>
+
+
+    <div class="section-heading">
+        <div>
+            <h2>Acesso rápido</h2>
+            <p>Encontre rapidamente o que precisa.</p>
+        </div>
+    </div>
+
+
+    <div class="quick-access-grid">
+
+        <a href="{{ url_for('orcamentos.listar_orcamentos') }}"
+           class="dashboard-card">
+
+            <div class="card-icon blue">
+                ▤
+            </div>
+
+            <div>
+                <h3>Orçamentos</h3>
+                <p>Consulte e gerencie seus orçamentos.</p>
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="{{ url_for('cadastros.listar_clientes') }}"
+           class="dashboard-card">
+
+            <div class="card-icon green">
+                ♙
+            </div>
+
+            <div>
+                <h3>Clientes</h3>
+                <p>Gerencie os clientes da sua empresa.</p>
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        <a href="{{ url_for('cadastros.cadastrar_empresa') }}"
+           class="dashboard-card">
+
+            <div class="card-icon purple">
+                ▦
+            </div>
+
+            <div>
+                <h3>Minha empresa</h3>
+                <p>Visualize os dados da sua empresa.</p>
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+
+        {% if current_user.papel == "administrador" %}
+
+        <a href="{{ url_for('cadastros.listar_usuarios') }}"
+           class="dashboard-card">
+
+            <div class="card-icon orange">
+                ♧
+            </div>
+
+            <div>
+                <h3>Usuários</h3>
+                <p>Gerencie os usuários da sua equipe.</p>
+            </div>
+
+            <span class="card-arrow">→</span>
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

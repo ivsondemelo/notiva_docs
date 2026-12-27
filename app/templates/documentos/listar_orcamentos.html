@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container">
+
+    <h1>Meus Orçamentos</h1>
+
+    <p>Consulte e acompanhe os orçamentos cadastrados.</p>
+
+    <!-- Pesquisa e filtros -->
+    <form method="GET" action="{{ url_for('orcamentos.listar_orcamentos') }}">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Pesquisar por número ou cliente..."
+            value="{{ pesquisa }}"
+        >
+
+        <select name="status">
+            <option value="">Todos os status</option>
+
+            <option value="rascunho"
+                {% if status_selecionado == "rascunho" %}selected{% endif %}>
+                Rascunho
+            </option>
+
+            <option value="enviado"
+                {% if status_selecionado == "enviado" %}selected{% endif %}>
+                Enviado
+            </option>
+
+            <option value="aprovado"
+                {% if status_selecionado == "aprovado" %}selected{% endif %}>
+                Aprovado
+            </option>
+
+            <option value="recusado"
+                {% if status_selecionado == "recusado" %}selected{% endif %}>
+                Recusado
+            </option>
+
+            <option value="cancelado"
+                {% if status_selecionado == "cancelado" %}selected{% endif %}>
+                Cancelado
+            </option>
+        </select>
+
+        <button type="submit">Pesquisar</button>
+
+        <a href="{{ url_for('orcamentos.listar_orcamentos') }}">
+            Limpar filtros
+        </a>
+
+    </form>
+
+    <br>
+
+    <!-- Botão de novo orçamento -->
+    <a href="{{ url_for('orcamentos.novo_orcamento') }}">
+        + Novo orçamento
+    </a>
+
+    <br><br>
+
+    {% if orcamentos %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Ações</th>
+                    <th>Número</th>
+                    <th>Título</th>
+                    <th>Cliente</th>
+                    <th>Emissão</th>
+                    <th>Validade</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for orcamento in orcamentos %}
+                    <tr>
+                        <td>{{ orcamento.numero }}</td>
+
+                        <td>{{ orcamento.titulo }}</td>
+
+                        <td>{{ orcamento.cliente.nome }}</td>
+
+                        <td>
+                            {{ orcamento.data_emissao.strftime("%d/%m/%Y") if orcamento.data_emissao else "-" }}
+                        </td>
+
+                        <td>
+                            {{ orcamento.validade.strftime("%d/%m/%Y") if orcamento.validade else "-" }}
+                        </td>
+
+                        <td>{{ orcamento.status|capitalize }}</td>
+
+                        <td>
+                            R$ {{ "%.2f"|format(orcamento.total|float) }}
+                        </td>
+
+                        <td>
+                            <a href="{{ url_for(
+                                'orcamentos.visualizar_orcamento',
+                                orcamento_id=orcamento.id
+                        ) }}">
+                    Visualizar
+                </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <div class="sem-resultados">
+            <h3>Nenhum orçamento encontrado.</h3>
+
+            <p>
+                Não existem orçamentos cadastrados ou correspondentes
+                aos filtros utilizados.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

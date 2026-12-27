@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Cadastrar usuário</h2>
+
+<form method="POST">
+
+    <label>Nome completo</label>
+    <input type="text" name="nome" required>
+
+    <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        placeholder="exemplo@dominio.com" required>
+
+    <label>Senha inicial</label>
+    <input type="password" name="senha" minlength="8" required>
+
+    <label>Perfil de acesso</label>
+
+    <select name="papel" required>
+        <option value="funcionario">Funcionário</option>
+        <option value="administrador">Administrador</option>
+    </select>
+
+    <button type="submit">Cadastrar usuário</button>
+
+</form>
+
+{% endblock %}

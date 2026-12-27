@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Cadastro da Empresa</h2>
+
+{% if empresa %}
+
+    <h3>Empresa cadastrada</h3>
+
+    <p><strong>Nome:</strong> {{ empresa.nome }}</p>
+    <p><strong>CNPJ/CPF:</strong> {{ empresa.documento or "Não informado" }}</p>
+    <p><strong>E-mail:</strong> {{ empresa.email or "Não informado" }}</p>
+    <p><strong>Telefone:</strong> {{ empresa.telefone or "Não informado" }}</p>
+    <p><strong>Endereço:</strong> {{ empresa.endereco or "Não informado" }}</p>
+
+{% else %}
+
+    <form method="POST">
+
+        <label>Nome da empresa</label>
+        <input type="text" name="nome" required>
+
+        <label>CNPJ ou CPF</label>
+        <input type="text" name="documento">
+
+        <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        placeholder="exemplo@dominio.com">
+
+        <label>Telefone</label>
+        <input type="text" name="telefone">
+
+        <label>Endereço</label>
+        <input type="text" name="endereco">
+
+        <button type="submit">Cadastrar empresa</button>
+
+    </form>
+
+{% endif %}
+
+{% endblock %}

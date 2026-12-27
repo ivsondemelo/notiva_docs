@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<div class="container">
+
+    <h1>Editar Orçamento</h1>
+
+    <p>
+        Número do orçamento: <strong>{{ orcamento.numero }}</strong>
+    </p>
+
+    <form method="POST">
+
+        <!-- Dados principais -->
+        <h3>Dados do orçamento</h3>
+
+        <label>Cliente</label>
+
+        <select name="cliente_id" required>
+
+            {% for cliente in clientes %}
+
+                <option
+                    value="{{ cliente.id }}"
+                    {% if cliente.id == orcamento.cliente_id %}selected{% endif %}
+                >
+                    {{ cliente.nome }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Título</label>
+
+        <input
+            type="text"
+            name="titulo"
+            value="{{ orcamento.titulo }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Descrição</label>
+
+        <textarea name="descricao">{{ orcamento.descricao or "" }}</textarea>
+
+        <br><br>
+
+        <label>Data de validade</label>
+
+        <input
+            type="date"
+            name="validade"
+            value="{{ orcamento.validade.isoformat() if orcamento.validade else '' }}"
+        >
+
+        <hr>
+
+        <!-- Itens -->
+        <h3>Itens do orçamento</h3>
+
+        <div id="lista-itens">
+
+            {% for item in orcamento.itens %}
+
+                <div class="item-orcamento">
+
+                    <label>Descrição</label>
+
+                    <input
+                        type="text"
+                        name="descricao_item[]"
+                        value="{{ item.descricao }}"
+                        required
+                    >
+
+                    <label>Quantidade</label>
+
+                    <input
+                        type="number"
+                        name="quantidade[]"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ item.quantidade }}"
+                        required
+                    >
+
+                    <label>Preço unitário</label>
+
+                    <input
+                        type="number"
+                        name="preco_unitario[]"
+                        min="0"
+                        step="0.01"
+                        value="{{ item.preco_unitario }}"
+                        required
+                    >
+
+                    <label>Desconto</label>
+
+                    <input
+                        type="number"
+                        name="desconto_item[]"
+                        min="0"
+                        step="0.01"
+                        value="{{ item.desconto }}"
+                        required
+                    >
+
+                    <button type="button" onclick="removerItem(this)">
+                        Remover item
+                    </button>
+
+                    <hr>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="button" onclick="adicionarItem()">
+            + Adicionar item
+        </button>
+
+        <hr>
+
+        <!-- Desconto geral -->
+        <h3>Desconto geral</h3>
+
+        <input
+            type="number"
+            name="desconto"
+            min="0"
+            step="0.01"
+            value="{{ orcamento.desconto }}"
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Salvar alterações
+        </button>
+
+        <a href="{{ url_for(
+            'orcamentos.visualizar_orcamento',
+            orcamento_id=orcamento.id
+        ) }}">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+
+    function adicionarItem() {
+
+        const lista = document.getElementById("lista-itens");
+
+        const novoItem = document.createElement("div");
+
+        novoItem.classList.add("item-orcamento");
+
+        novoItem.innerHTML = `
+            <label>Descrição</label>
+            <input type="text" name="descricao_item[]" required>
+
+            <label>Quantidade</label>
+            <input type="number" name="quantidade[]" min="0.01" step="0.01" required>
+
+            <label>Preço unitário</label>
+            <input type="number" name="preco_unitario[]" min="0" step="0.01" required>
+
+            <label>Desconto</label>
+            <input type="number" name="desconto_item[]" min="0" step="0.01" value="0" required>
+
+            <button type="button" onclick="removerItem(this)">
+                Remover item
+            </button>
+
+            <hr>
+        `;
+
+        lista.appendChild(novoItem);
+
+    }
+
+    function removerItem(botao) {
+
+        const lista = document.getElementById("lista-itens");
+
+        if (lista.children.length > 1) {
+
+            botao.parentElement.remove();
+
+        } else {
+
+            alert("O orçamento precisa ter pelo menos um item.");
+
+        }
+
+    }
+
+</script>
+
+{% endblock %}

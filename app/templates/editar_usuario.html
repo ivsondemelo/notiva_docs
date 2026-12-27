@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Editar usuário</h2>
+
+<form method="POST">
+
+    <label>Nome completo</label>
+    <input
+        type="text"
+        name="nome"
+        value="{{ usuario.nome }}"
+        required
+    >
+
+    <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        placeholder="exemplo@dominio.com" required>
+    >
+
+    <label>Nova senha (opcional)</label>
+    <input
+        type="password"
+        name="senha"
+        minlength="8"
+    >
+
+    <label>Perfil de acesso</label>
+
+    <select name="papel" required>
+        <option value="funcionario"
+            {% if usuario.papel == "funcionario" %}selected{% endif %}>
+            Funcionário
+        </option>
+
+        <option value="administrador"
+            {% if usuario.papel == "administrador" %}selected{% endif %}>
+            Administrador
+        </option>
+    </select>
+
+    <button type="submit">Salvar alterações</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+
+    <title>{% block titulo %}Notiva Docs{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    {% if current_user.is_authenticated %}
+
+    <div class="app-layout" id="appLayout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">N</div>
+                <div class="brand-text">
+                    <strong>Notiva</strong>
+                    <span>DOCS</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">MENU PRINCIPAL</span>
+
+                <nav class="sidebar-nav">
+
+                    <a href="{{ url_for('inicio') }}" class="nav-link">
+                        <span class="nav-icon">⌂</span>
+                        <span class="nav-text">Início</span>
+                    </a>
+
+                    <a href="{{ url_for('cadastros.cadastrar_empresa') }}" class="nav-link">
+                        <span class="nav-icon">▦</span>
+                        <span class="nav-text">Minha empresa</span>
+                    </a>
+
+                    <a href="{{ url_for('cadastros.listar_clientes') }}" class="nav-link">
+                        <span class="nav-icon">♙</span>
+                        <span class="nav-text">Clientes</span>
+                    </a>
+
+                    <a href="{{ url_for('orcamentos.listar_orcamentos') }}" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        <span class="nav-text">Orçamentos</span>
+                    </a>
+
+                    {% if current_user.papel == "administrador" %}
+
+                    <span class="sidebar-label sidebar-label-spaced">
+                        ADMINISTRAÇÃO
+                    </span>
+
+                    <a href="{{ url_for('cadastros.editar_empresa') }}" class="nav-link">
+                        <span class="nav-icon">⚙</span>
+                        <span class="nav-text">Editar empresa</span>
+                    </a>
+
+                    <a href="{{ url_for('cadastros.listar_usuarios') }}" class="nav-link">
+                        <span class="nav-icon">♧</span>
+                        <span class="nav-text">Usuários</span>
+                    </a>
+
+                    <a href="{{ url_for('orcamentos.novo_orcamento') }}" class="nav-link nav-link-highlight">
+                        <span class="nav-icon">＋</span>
+                        <span class="nav-text">Novo orçamento</span>
+                    </a>
+
+                    {% endif %}
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        {{ current_user.nome[:1]|upper }}
+                    </div>
+
+                    <div class="user-info">
+                        <strong>{{ current_user.nome }}</strong>
+                        <span>
+                            {{ "Administrador" if current_user.papel == "administrador" else "Funcionário" }}
+                        </span>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('auth.logout') }}">
+                    <button type="submit" class="logout-button">
+                        <span class="nav-icon">↪</span>
+                        <span class="nav-text">Sair da conta</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <button
+                    type="button"
+                    class="icon-button sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Recolher ou expandir menu">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <span>Espaço de trabalho</span>
+                    <strong>Notiva Docs</strong>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button
+                        type="button"
+                        class="icon-button theme-toggle"
+                        id="themeToggle"
+                        aria-label="Alternar tema">
+                        ☾
+                    </button>
+
+                    <div class="topbar-profile">
+                        <div class="user-avatar user-avatar-small">
+                            {{ current_user.nome[:1]|upper }}
+                        </div>
+
+                        <span>{{ current_user.nome }}</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+    {% else %}
+
+    <div class="auth-layout">
+
+        <header class="auth-header">
+            <a href="{{ url_for('auth.login') }}" class="auth-brand">
+                <span class="brand-icon">N</span>
+                <strong>Notiva Docs</strong>
+            </a>
+        </header>
+
+    {% endif %}
+
+            <main class="{% if current_user.is_authenticated %}page-content{% else %}auth-content{% endif %}">
+
+                <div class="flash-container">
+                    {% with mensagens = get_flashed_messages(with_categories=true) %}
+                        {% for categoria, mensagem in mensagens %}
+                            <div class="flash-message flash-{{ categoria }}">
+                                {{ mensagem }}
+                            </div>
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+
+                {% block conteudo %}{% endblock %}
+
+            </main>
+
+    {% if current_user.is_authenticated %}
+
+            <footer class="app-footer">
+                Notiva Docs · Gestão inteligente de documentos
+            </footer>
+
+        </div>
+    </div>
+
+    {% else %}
+
+        <footer class="auth-footer">
+            Notiva Docs · Gestão inteligente de documentos
+        </footer>
+
+    </div>
+
+    {% endif %}
+
+    <script>
+        const html = document.documentElement;
+        const layout = document.getElementById("appLayout");
+
+        const themeToggle = document.getElementById("themeToggle");
+        const sidebarToggle = document.getElementById("sidebarToggle");
+
+        // Recuperar tema salvo
+        const temaSalvo = localStorage.getItem("notiva-theme") || "light";
+
+        html.setAttribute("data-theme", temaSalvo);
+
+        function atualizarBotaoTema() {
+            if (themeToggle) {
+                themeToggle.textContent =
+                    html.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+            }
+        }
+
+        atualizarBotaoTema();
+
+        // Alternar tema
+        if (themeToggle) {
+            themeToggle.addEventListener("click", function () {
+
+                const temaAtual = html.getAttribute("data-theme");
+
+                const novoTema = temaAtual === "dark" ? "light" : "dark";
+
+                html.setAttribute("data-theme", novoTema);
+
+                localStorage.setItem("notiva-theme", novoTema);
+
+                atualizarBotaoTema();
+
+            });
+        }
+
+        // Recuperar estado do menu
+        if (
+            layout &&
+            localStorage.getItem("notiva-sidebar") === "collapsed"
+        ) {
+            layout.classList.add("sidebar-collapsed");
+        }
+
+        // Recolher ou expandir menu
+        if (sidebarToggle && layout) {
+
+            sidebarToggle.addEventListener("click", function () {
+
+                layout.classList.toggle("sidebar-collapsed");
+
+                const recolhido =
+                    layout.classList.contains("sidebar-collapsed");
+
+                localStorage.setItem(
+                    "notiva-sidebar",
+                    recolhido ? "collapsed" : "expanded"
+                );
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>

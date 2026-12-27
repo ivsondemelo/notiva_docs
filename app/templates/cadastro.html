@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Criar conta no Notiva Docs</h2>
+
+<p>Cadastre sua empresa e seu usuário para começar.</p>
+
+<form method="POST">
+
+    <label>Nome da empresa</label>
+    <input type="text" name="nome_empresa" required>
+
+    <label>CNPJ ou CPF</label>
+    <input type="text" name="documento">
+
+    <label>Seu nome</label>
+    <input type="text" name="nome_usuario" required>
+
+    <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        placeholder="exemplo@dominio.com" required>
+
+    <label>Senha</label>
+    <input type="password" name="senha" minlength="8" required>
+
+    <button type="submit">Criar minha conta</button>
+
+</form>
+
+<p>Já possui uma conta?
+    <a href="{{ url_for('auth.login') }}">Entrar</a>
+</p>
+
+{% endblock %}

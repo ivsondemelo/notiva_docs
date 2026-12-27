@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Editar Cliente</h2>
+
+<form method="POST">
+
+    <label>Nome completo</label>
+    <input
+        type="text"
+        name="nome"
+        value="{{ cliente.nome }}"
+        required
+    >
+
+    <label>CPF ou CNPJ</label>
+    <input
+        type="text"
+        name="documento"
+        value="{{ cliente.documento or '' }}"
+    >
+
+    <label>E-mail</label>
+    <input
+        type="email"
+        name="email"
+        maxlength="254"
+        value="{{ cliente.email or '' }}"
+        placeholder="exemplo@dominio.com"
+    >
+
+    <label>Telefone</label>
+    <input
+        type="text"
+        name="telefone"
+        value="{{ cliente.telefone or '' }}"
+    >
+
+    <label>Endereço</label>
+    <input
+        type="text"
+        name="endereco"
+        value="{{ cliente.endereco or '' }}"
+    >
+
+    <button type="submit">Salvar alterações</button>
+
+    <a href="{{ url_for('cadastros.listar_clientes') }}">
+        Cancelar
+    </a>
+
+</form>
+
+{% endblock %}
